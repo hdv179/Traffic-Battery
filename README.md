@@ -12,19 +12,17 @@ App Rust nhỏ (Win32 thuần) gộp **TrafficMonitor** + **Wireless-Device-Batt
 Chung (ngôn ngữ, theme, chu kỳ cập nhật, tooltip, hành động nhấp đúp, tự khởi động, icon khay, cảnh báo pin yếu) ·
 Mục hiển thị · Định dạng (đơn vị KB/MB/Auto, chế độ gọn, ẩn đơn vị, ẩn %, font, cỡ chữ, màu chữ/nền) ·
 Nhãn (đổi chữ "↑", "CPU"…) · Cửa sổ (taskbar / nổi, hàng, khoảng cách, độ đục, luôn trên cùng, khóa vị trí,
-chuột xuyên qua, ẩn khi toàn màn hình, **skin TrafficMonitor**) · Cảnh báo (lưu lượng hôm nay, RAM).
+chuột xuyên qua, ẩn khi toàn màn hình) · Cảnh báo (lưu lượng hôm nay, RAM).
 
-## Skin
-Cửa sổ nổi dùng được skin TrafficMonitor (`skin.ini` + `background(.png|.bmp)`). Thư mục `skins\` đi kèm bản này;
-copy `skins\` cạnh `traffic-battery.exe` (hoặc `target\release\`) rồi chọn trong Options → Cửa sổ. Không hỗ trợ `skin.xml`.
+Cửa sổ Tùy chọn dùng nền Mica hoặc Acrylic (chọn ở Chung → Hiệu ứng nền; cần Windows 11 22H2 trở lên, bản cũ hơn
+dùng nền đặc). Ctrl+Tab / Ctrl+Shift+Tab đổi trang, Esc đóng.
 
 ## Build (Windows 10/11, Rust + MSVC Build Tools + Windows SDK)
     cargo build --release
     target\release\traffic-battery.exe
 
 CLI: `--list`, `--quit`. Dữ liệu và log: %APPDATA%\TrafficBattery\ (config.json, history.json, log.txt).
-Skin: app tìm thư mục `skins` cạnh exe và 4 cấp thư mục cha (chạy từ target\release vẫn thấy), chọn qua menu → Skin hoặc Options → Cửa sổ (skin chỉ hiện ở cửa sổ nổi, chọn skin sẽ tự chuyển sang cửa sổ nổi).
 Nếu không thấy widget: tìm icon TrafficBattery ở khay (có thể trong mũi tên ^), chuột phải để mở menu.
 
-Test: `cargo test` chạy được trên mọi OS (giao thức, layout, skin, cấu hình, lịch sử…).
-License: GPL-3.0-or-later (dẫn xuất từ hai dự án GPL-3.0; skins/ lấy từ TrafficMonitor).
+Test: `cargo test` chạy được trên mọi OS (giao thức, layout, cấu hình, lịch sử…).
+License: GPL-3.0-or-later (dẫn xuất từ hai dự án GPL-3.0).
